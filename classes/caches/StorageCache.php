@@ -211,7 +211,7 @@ class StorageCache extends AbstractCache
      * @param Response|null $response
      * @return array
      */
-    protected function getFileInformation(Request $request, Response $response = null): array
+    protected function getFileInformation(Request $request, ?Response $response = null): array
     {
         $requestedPath = $request->path();
         [$fileExtension, $contentType] = $this->determineFileExtension($request, $response);
@@ -277,7 +277,7 @@ class StorageCache extends AbstractCache
      * @param Response|null $response
      * @return array
      */
-    protected function determineFileExtension(Request $request, Response $response = null): array
+    protected function determineFileExtension(Request $request, ?Response $response = null): array
     {
         $path = basename($request->path());
         $headers = $response ? $response->headers : $request->headers;
